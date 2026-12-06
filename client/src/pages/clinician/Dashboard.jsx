@@ -4,6 +4,7 @@ import jsPDF from 'jspdf';
 import BackButton from '../../components/BackButton.jsx';
 import { useSession } from '../../context/SessionContext.jsx';
 import { getAuthHeaders } from '../../sync/authHeaders.js';
+import { API_BASE } from '../utils/api';
 
 /**
  * The clinician fills the intake for EACH new patient they invite,

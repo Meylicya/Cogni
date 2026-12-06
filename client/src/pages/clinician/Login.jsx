@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import BackButton from '../../components/BackButton.jsx';
 import { useSession } from '../../context/SessionContext.jsx';
+import { API_BASE } from '../utils/api';
 
 export default function Login() {
   const navigate = useNavigate();
@@ -15,7 +16,7 @@ export default function Login() {
     setStatusMessage('Authenticating...');
 
     try {
-      const response = await fetch('http://localhost:3001/api/clinicians/login', {
+      const response = await fetch(`${API_BASE}/api/demo/status`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import BackButton from '../../components/BackButton.jsx';
 import { useSession } from '../../context/SessionContext.jsx';
+import { API_BASE } from '../utils/api';
 
 /**
  * PatientLogin — for a returning patient who already set a password via
@@ -24,7 +25,7 @@ export default function PatientLogin() {
     setStatusMessage('Authenticating...');
 
     try {
-      const response = await fetch('http://localhost:3001/api/patients/login', {
+      const response = await fetch(`${API_BASE}/api/patients/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import BackButton from '../../components/BackButton.jsx';
 import { useSession } from '../../context/SessionContext.jsx';
 import { useSessionEngine } from '../../context/SessionEngineContext.jsx';
+import { API_BASE } from '../utils/api';
 
 /**
  * DailySymptomCheckin — patient-facing, filled out once per day.
@@ -61,8 +62,8 @@ export default function DailySymptomCheckin() {
     const checkTodaysStatus = async () => {
       try {
         const res = await fetch(
-          `http://localhost:3001/api/symptom-checkins/patient/${patientId}`
-        );
+       `${API_BASE}/api/symptom-checkins/patient/${patientId}`
+      );
         if (res.ok) {
           const checkins = await res.json();
           const hasToday = checkins.some((c) => (c.checkinDate || '').slice(0, 10) === todayStr);
@@ -96,7 +97,7 @@ export default function DailySymptomCheckin() {
     };
 
     try {
-      const res = await fetch('http://localhost:3001/api/symptom-checkins', {
+      const res = await fetch(`${API_BASE}/api/demo/status`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),

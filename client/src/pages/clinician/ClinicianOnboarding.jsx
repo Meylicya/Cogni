@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import BackButton from '../../components/BackButton.jsx';
+import { API_BASE } from '../utils/api';
 
 export default function ClinicianOnboarding() {
   const navigate = useNavigate();
@@ -27,7 +28,7 @@ export default function ClinicianOnboarding() {
     };
 
     try {
-      const response = await fetch('http://localhost:3001/api/clinicians', {
+      const response = await fetch(`${API_BASE}/api/demo/status`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

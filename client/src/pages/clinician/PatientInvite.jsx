@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import BackButton from '../../components/BackButton.jsx';
 import { useSession } from '../../context/SessionContext.jsx';
+import { API_BASE } from '../utils/api';
 
 /**
  * PatientInvite — clinician sends a magic-link invite to a new patient.
@@ -62,7 +63,7 @@ export default function PatientInvite() {
 
     try {
       // Hitting the new Node/Express invite route we just wrote!
-      const response = await fetch('http://localhost:3001/api/patients/invite', {
+      const response = await fetch(`${API_BASE}/api/demo/status`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import BackButton from '../../components/BackButton.jsx';
+import { API_BASE } from '../utils/api';
 
 /**
  * ENDPOINT (server/routes/caregivers.js):
@@ -34,7 +35,7 @@ export default function CaregiverAcceptInvite() {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch('http://localhost:3001/api/caregivers/accept-invite', {
+      const response = await fetch(`${API_BASE}/api/demo/status`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, password, inviteToken: token }),

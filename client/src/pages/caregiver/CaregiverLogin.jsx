@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import BackButton from '../../components/BackButton.jsx';
 import { useSession } from '../../context/SessionContext.jsx';
+import { API_BASE } from '../utils/api';
 
 /**
  * CaregiverLogin — caregivers can't self-register (see the routed
@@ -28,7 +29,7 @@ export default function CaregiverLogin() {
     setStatusMessage('Authenticating...');
 
     try {
-      const response = await fetch('http://localhost:3001/api/caregivers/login', {
+      const response = await fetch(`${API_BASE}/api/demo/status`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),

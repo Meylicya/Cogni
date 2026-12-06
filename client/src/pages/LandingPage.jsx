@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useSession } from '../context/SessionContext.jsx'
 import cogniLogo from './congiLogo.png'
+import { API_BASE } from '../utils/api';
 
 /**
  * LandingPage — front door of the app.
@@ -38,7 +39,7 @@ export default function LandingPage() {
   // we hide the whole panel so it doesn't look like a broken button.
   useEffect(() => {
     let cancelled = false
-    fetch('http://localhost:3001/api/demo/status')
+    fetch(`${API_BASE}/api/demo/status`)
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (cancelled) return
@@ -56,7 +57,7 @@ export default function LandingPage() {
     setDemoBusy(true)
     setDemoStatus('Seeding demo records...')
     try {
-      const res = await fetch('http://localhost:3001/api/demo/bootstrap', {
+      const res = await fetch(`${API_BASE}/api/demo/bootstrap`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
       })
