@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import BackButton from '../../components/BackButton.jsx';
 import { useSession } from '../../context/SessionContext.jsx';
-import { API_BASE } from '../utils/api';
+import { API_BASE } from '../../utils/api';
 
 /**
  * PatientInvite — clinician sends a magic-link invite to a new patient.

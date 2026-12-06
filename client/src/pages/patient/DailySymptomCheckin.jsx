@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import BackButton from '../../components/BackButton.jsx';
 import { useSession } from '../../context/SessionContext.jsx';
 import { useSessionEngine } from '../../context/SessionEngineContext.jsx';
-import { API_BASE } from '../utils/api';
+import { API_BASE } from '../../utils/api';
 
 /**
  * DailySymptomCheckin — patient-facing, filled out once per day.

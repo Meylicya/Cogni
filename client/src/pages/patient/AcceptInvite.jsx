@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import BackButton from '../../components/BackButton.jsx';
-import { API_BASE } from '../utils/api';
+import { API_BASE } from '../../utils/api';
 
 /**
  * ENDPOINT (confirmed against server/routes/patients.js):
