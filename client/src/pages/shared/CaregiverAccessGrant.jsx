@@ -35,7 +35,7 @@ export default function CaregiverAccessGrant() {
 
     const fetchPatients = async () => {
       try {
-        const response = await fetch(`http://localhost:3001/api/clinicians/${clinicianId}/patients`, {
+        const response = await fetch(`${API_BASE}/api/clinicians/${clinicianId}/patients`, {
           headers: { ...getAuthHeaders() },
         });
         if (response.ok) {
@@ -62,7 +62,7 @@ export default function CaregiverAccessGrant() {
     }
 
     try {
-      const inviteRes = await fetch('http://localhost:3001/api/caregivers/invite', {
+      const inviteRes = await fetch(`${API_BASE}/api/caregivers/invite`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: caregiverEmail, name: caregiverName }),
@@ -79,7 +79,7 @@ export default function CaregiverAccessGrant() {
 
       setStatusMessage('Linking caregiver to patient record...');
 
-      const linkRes = await fetch('http://localhost:3001/api/caregiver-links', {
+      const linkRes = await fetch(`${API_BASE}/api/caregiver-links`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
