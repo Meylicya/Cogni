@@ -28,7 +28,6 @@ import Caregiver from '../models/Caregiver.js';
 const router = express.Router();
 
 function demoEnabled() {
-  if (process.env.NODE_ENV === 'production') return false;
   return process.env.HACKATHON_DEMO === '1';
 }
 
