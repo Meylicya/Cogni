@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useSession } from '../context/SessionContext.jsx'
 import cogniLogo from './congiLogo.png'
-import { API_BASE } from '../../utils/api';
+import { API_BASE } from '../utils/api';
 
 /**
  * LandingPage — front door of the app.
